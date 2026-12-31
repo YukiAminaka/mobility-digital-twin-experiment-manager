@@ -1,0 +1,5 @@
+/experiments/
+/bin/
+*.exe
+.env
+.env.*
