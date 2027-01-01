@@ -5,11 +5,11 @@ go 1.27.5
 require (
 	github.com/andreykaipov/goobs v1.11.1
 	github.com/caarlos0/env/v11 v11.4.2
+	github.com/gorilla/websocket v1.5.3
 )
 
 require (
 	github.com/buger/jsonparser v1.6.1 // indirect
-	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/hashicorp/logutils v1.0.0 // indirect
 	github.com/mitchellh/mapstructure v1.5.0 // indirect
 	github.com/mmcloughlin/profile v0.1.1 // indirect

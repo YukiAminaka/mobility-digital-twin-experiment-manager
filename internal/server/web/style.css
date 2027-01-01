@@ -1,0 +1,50 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", sans-serif; color: #172d43; background: #f2f6fa }
+body, h1 { margin: 0 }
+main { max-width: 560px; margin: auto; padding: max(22px, env(safe-area-inset-top)) 18px 0 }
+header, .brand, .line, footer, button, .connection, b, strong { display: flex; align-items: center }
+header, .line { justify-content: space-between }
+header { margin-bottom: 20px }
+.brand { gap: 11px }
+.brand svg { width: 44px }
+.brand span { display: block; color: #546a7d; font-size: 12px; font-weight: 600; letter-spacing: .03em }
+h1 { font-size: 22px; line-height: 1.3; letter-spacing: .04em }
+.connection, b, strong { gap: 7px; font-size: 13px; font-weight: 600; color: #607184 }
+.connection::before, b::before, strong::before { content: ""; width: 8px; height: 8px; background: currentColor; border-radius: 50% }
+.good { color: #007765 }
+.bad { color: #bf3b42 }
+section { margin-bottom: 14px; border-radius: 19px; background: white; border: 1px solid #dfe7ef }
+.timer { overflow: hidden; position: relative; isolation: isolate; padding: 19px 20px 0; background: #142c43; color: white; border: 0 }
+.landscape { width: 100%; height: 114px; position: absolute; left: 0; bottom: 38px; z-index: -1 }
+.line { font-size: 13px; letter-spacing: .06em; color: #c8d8e6 }
+strong { color: #e2ecf6; border-radius: 24px; padding: 5px 12px; background: #ffffff17 }
+strong.running { color: #77ffda; background: #165252 }
+strong.error { color: #ffb4af }
+#elapsed { text-align: center; font: 600 clamp(42px, 12.6vw, 64px)/1.2 ui-monospace, "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: -.05em; margin: 12px 0 45px }
+.id { padding: 11px 0; font-size: 12px; color: #c8d8e6; display: flex; justify-content: space-between; align-items: center; gap: 5px }
+code { font-size: clamp(10px, 2.95vw, 13px); color: white; overflow-wrap: anywhere }
+.equipment, .conditions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.equipment { padding: 16px 0; text-align: center; font-size: 13px; color: #53677b }
+.equipment div + div { border-left: 1px solid #e4ebf0 }
+b { justify-content: center; font-size: 15px; margin-top: 5px }
+.notes { padding: 16px 18px 12px; margin-bottom: 4px }
+label, summary { font-weight: 600; font-size: 14px }
+small { color: #61758b; font-weight: 400; margin-left: 6px }
+textarea, input { display: block; width: 100%; border: 1px solid #d4dee7; background: #f8fafc; border-radius: 11px; padding: 10px; font: inherit; font-size: 16px; margin-top: 8px; color: inherit; resize: vertical }
+::placeholder { color: #788998; font-weight: 400 }
+summary { color: #416076; cursor: pointer; padding: 12px 0 2px }
+.conditions { gap: 7px; padding: 10px 0 }
+.conditions label { font-size: 12px }
+footer { gap: 12px; position: sticky; bottom: 0; padding: 14px 0 max(18px, env(safe-area-inset-bottom)); background: #f2f6fa }
+button { gap: 8px; flex: 1; border: 0; border-radius: 15px; height: 62px; justify-content: center; color: white; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; touch-action: manipulation; background: #08756a }
+button svg { width: 18px; fill: currentColor }
+#stop:enabled { background: #c53d45 }
+button:enabled:active { transform: translateY(2px) }
+button:disabled { background: #dfe7ee; color: #697d90; opacity: 1; cursor: default }
+#problem { padding: 12px 16px; margin-bottom: 14px; font-size: 14px; border-radius: 14px; background: #ffebeb; color: #992d35; white-space: pre-wrap; overflow-wrap: anywhere }
+@media (max-width: 360px) {
+  main { padding-inline: 10px }
+  .timer { padding-inline: 12px }
+  button, b { font-size: 14px }
+}
+@media (min-width: 600px) { main { padding-top: 6vh } }

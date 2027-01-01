@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f6fa">
+  <title>走行実験 | Mobility Digital Twin</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0a706b"/>
+        <g fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13" cy="29" r="7"/><circle cx="35" cy="29" r="7"/>
+          <path d="M13 29l7-11h10L23 29H13m10 0-6-15m-3 0h6m15 15-7-17h5"/>
+        </g>
+      </svg>
+      <div><span>Mobility Digital Twin</span><h1>走行実験</h1></div>
+    </div>
+    <div class="connection" id="connection">接続中</div>
+  </header>
+  <section class="timer" aria-label="実験の状態">
+    <svg class="landscape" viewBox="0 0 480 135" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#70b5ca" opacity=".17" fill="none"/></pattern>
+        <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#142c43"/><stop offset="1" stop-color="#142c43" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path fill="url(#grid)" d="M0 0H480V135H0z"/>
+      <path fill="url(#fade)" d="M0 0H480V90H0z"/>
+      <path fill="#204359" d="M0 72l37-25 61 29 40-12 90 33 89-32 26 7 66-44 24 13 47-29v123H0"/>
+      <path fill="#245964" d="M0 70l32 12 54-18 71 28 66 8 54-12 32 6 60-26 36 6 75-29v90H0"/>
+      <path fill="#193d50" d="M0 100l60-15 68 17 98 11 71-7 55-17 40 5 88-17v58H0"/>
+      <path d="M0 103Q23 102 59 85T125 86T208 104T313 92T407 70T480 54" fill="none" stroke="#53e3c3" stroke-width="2.5"/>
+      <g fill="#15354a" stroke="#82f3d9" stroke-width="3"><circle cx="59" cy="85" r="5"/><circle cx="407" cy="70" r="5"/></g>
+    </svg>
+    <div class="line"><span>記録経過時間</span><strong id="state" aria-live="polite">確認中</strong></div>
+    <div id="elapsed">00:00:00</div>
+    <div class="id">実験 ID <code id="experiment">—</code></div>
+  </section>
+  <section class="equipment" aria-label="機器の状態">
+    <div><span>Unity</span><b id="unity">確認中</b></div>
+    <div><span>OBS 接続</span><b id="obs">確認中</b></div>
+    <div><span>OBS 録画</span><b id="record">確認中</b></div>
+  </section>
+  <div id="problem" role="alert" hidden></div>
+  <section class="notes">
+    <label for="memo">実験メモ <small>任意</small></label>
+    <textarea rows="2" id="memo" maxlength="1000" placeholder="コース、天候、気づいたことなど" disabled></textarea>
+    <details>
+      <summary>実験条件</summary>
+      <div class="conditions">
+        <label>送信頻度<input id="frequency" maxlength="60" placeholder="例 10 Hz"></label>
+        <label>端末台数<input id="devices" maxlength="60" placeholder="例 1 台"></label>
+        <label>補間設定<input id="interpolation" maxlength="60" placeholder="例 1.2 秒"></label>
+      </div>
+    </details>
+  </section>
+  <footer>
+    <button id="start" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10 4 18Z"/></svg>実験開始</button>
+    <button id="stop" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/></svg><span id="stopText">実験終了</span></button>
+  </footer>
+</main>
+</body>
+</html>

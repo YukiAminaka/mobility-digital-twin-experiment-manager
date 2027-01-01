@@ -12,14 +12,16 @@ import (
 	"time"
 
 	"github.com/YukiAminaka/mobility-digital-twin-experiment-manager/internal/config"
+	"github.com/YukiAminaka/mobility-digital-twin-experiment-manager/internal/experiment"
+	"github.com/YukiAminaka/mobility-digital-twin-experiment-manager/internal/obs"
 )
 
 const shutdownTimeout = 10 * time.Second
 
-func NewServer(conf *config.Config, logger *slog.Logger) http.Handler {
+func NewServer(m *experiment.Manager, logger *slog.Logger) http.Handler {
 	mux := http.NewServeMux()
-	addRoutes(mux, logger)
-	var handler http.Handler = mux
+	addRoutes(mux, m)
+	var handler http.Handler = http.NewCrossOriginProtection().Handler(mux)
 	handler = recoverPanic(logger)(handler)
 	handler = accessLogMiddleware(logger)(handler)
 	return handler
@@ -29,11 +31,25 @@ func Run(ctx context.Context, conf *config.Config, logger *slog.Logger) error {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	srv := NewServer(conf, logger)
+	rec := &obs.Client{Address: conf.OBSAddress, Password: conf.OBSPassword}
+	defer rec.Close()
+	m, err := experiment.New(*conf, rec)
+	if err != nil {
+		return err
+	}
+	monitorCtx, cancelMonitor := context.WithCancel(ctx)
+	done := make(chan struct{})
+	go func() { defer close(done); m.Monitor(monitorCtx) }()
+	defer func() { cancelMonitor(); <-done; m.Shutdown() }()
+	srv := NewServer(m, logger)
 
 	httpServer := &http.Server{
-		Addr:    conf.Server.Address + ":" + conf.Server.Port,
-		Handler: srv,
+		Addr:              conf.Address,
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       8 * time.Second,
+		WriteTimeout:      10 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		Handler:           srv,
 	}
 
 	serverErr := make(chan error, 1)
